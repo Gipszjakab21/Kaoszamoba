@@ -61,8 +61,18 @@ public class Controller implements Actions {
     @Override
     public void loadArmy(String fileName){
         try {
-            defaultArmy.load(new File(fileName+".txt"));
+            defaultArmy.load(new File("configs/"+fileName+".txt"));
             mf.showPanel("ARMY"); //The panel is already ARMY, but it needs to refresh
+            mf.armyPanelIOFeedback(true);
+        } catch (IOException _) {
+            mf.armyPanelIOFeedback(false);
+        }
+    }
+
+    @Override
+    public void saveConfig(String fileName, Army armyToSave){
+        try {
+            armyToSave.save(new File("configs/"+fileName+".txt"));
             mf.armyPanelIOFeedback(true);
         } catch (IOException _) {
             mf.armyPanelIOFeedback(false);
@@ -79,7 +89,7 @@ public class Controller implements Actions {
 
         Army defArmy=new Army(2,2,2,2);
         try {
-            defArmy.load(new File("defArmyConfig.txt"));
+            defArmy.load(new File("configs/defArmyConfig.txt"));
         } catch (IOException _) {
             System.out.println("Error while loading in the default army configuration.");
         }

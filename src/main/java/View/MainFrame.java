@@ -46,7 +46,7 @@ public class MainFrame extends JFrame {
         if (nameOfPanel.equals("LEADERBOARD"))
             leaderboardPanel.refresh(actions.getLeaderboard());
         else if (nameOfPanel.equals("ARMY"))
-            armyPanel.refresh(actions.getDefArmy());
+            armyPanel.refresh();
         
         cardLayout.show(panelDeck, nameOfPanel);
     }

@@ -13,4 +13,5 @@ public interface Actions {
     public List<LeaderboardRecord> getLeaderboard();
     public void saveDefArmy(Army newArmy);
     public void loadArmy(String fileName);
+    public void saveConfig(String fileName, Army armyToSave);
 }

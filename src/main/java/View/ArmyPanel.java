@@ -6,7 +6,10 @@ import static Model.PieceType.CHAMELEON;
 import static Model.PieceType.CONCRETE;
 
 import java.awt.Color;
+import java.awt.Component;
+import java.awt.FlowLayout;
 import java.util.Map;
+import java.util.concurrent.Flow;
 
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -24,6 +27,7 @@ import Model.Army;
 import Model.PieceType;
 
 public class ArmyPanel extends JPanel {
+    private final Actions actions;
     private final JSpinner anchorSpinner;
     private final JSpinner concreteSpinner;
     private final JSpinner chameleonSpinner;
@@ -33,6 +37,8 @@ public class ArmyPanel extends JPanel {
     private final JLabel IOFeedback;
 
     public ArmyPanel(Actions actions){
+        this.actions=actions;
+
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         setBorder(new EmptyBorder(50, 60, 50, 60));
 
@@ -55,8 +61,8 @@ public class ArmyPanel extends JPanel {
         );
         menuButton.setAlignmentX(CENTER_ALIGNMENT);
 
-        inputFileName=new JTextField();
-        outputFileName=new JTextField();
+        inputFileName=new JTextField(15);
+        outputFileName=new JTextField(15);
         JLabel txtLabel1=new JLabel(".txt");
         JLabel txtLabel2=new JLabel(".txt");
         JButton loadButton=new JButton("Betöltés");
@@ -64,10 +70,26 @@ public class ArmyPanel extends JPanel {
         loadButton.addActionListener(
             e->actions.loadArmy(inputFileName.getText())
         );
+        saveButton.addActionListener(
+            e->actions.saveConfig(outputFileName.getText(), new Army((int)anchorSpinner.getValue(), (int)concreteSpinner.getValue(), (int)chameleonSpinner.getValue(), (int)blindspotSpinner.getValue()))
+        );
+
+        JPanel loadRow=new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 0));
+        loadRow.setAlignmentX(CENTER_ALIGNMENT);
+        loadRow.add(inputFileName);
+        loadRow.add(txtLabel1);
+        loadRow.add(loadButton);
+
+        JPanel saveRow=new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 0));
+        saveRow.setAlignmentX(CENTER_ALIGNMENT);
+        saveRow.add(outputFileName);
+        saveRow.add(txtLabel2);
+        saveRow.add(saveButton);
 
         IOFeedback=new JLabel();
 
         add(IOFeedback);
+        add(Box.createVerticalStrut(50));
         add(anchorLabel);
         add(anchorSpinner);
         add(concreteLabel);
@@ -77,19 +99,15 @@ public class ArmyPanel extends JPanel {
         add(blindspotLabel);
         add(blindspotSpinner);
         add(Box.createVerticalStrut(50));
-        add(inputFileName);
-        add(txtLabel1);
-        add(loadButton);
-        add(outputFileName);
-        add(txtLabel2);
-        add(saveButton);
+        add(loadRow);
+        add(Box.createVerticalStrut(50));
+        add(saveRow);
         add(menuButton);
     }
 
-    public void refresh(Army defArmy){
+    public void refresh(){
         IOFeedback.setVisible(false);
-
-        Map<PieceType, Integer> pieces=defArmy.getPieceMap();
+        Map<PieceType, Integer> pieces=actions.getDefArmy().getPieceMap();
         anchorSpinner.setValue(pieces.get(ANCHOR));
         concreteSpinner.setValue(pieces.get(CONCRETE));
         chameleonSpinner.setValue(pieces.get(CHAMELEON));
