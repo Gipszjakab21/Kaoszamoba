@@ -1,9 +1,7 @@
 package View;
 
-import java.awt.BorderLayout;
 import java.awt.Graphics;
 import java.awt.Image;
-import java.awt.LayoutManager;
 import java.io.File;
 import java.io.IOException;
 
@@ -12,7 +10,6 @@ import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JPanel;
-import javax.swing.border.Border;
 import javax.swing.border.EmptyBorder;
 
 import Controller.Actions;
@@ -30,6 +27,10 @@ public class MenuPanel extends JPanel {
             backgroundImage=null;
         }
 
+        JButton gameButton=new JButton("Új játék");
+        gameButton.addActionListener( e->actions.toGame() );
+        gameButton.setAlignmentX(CENTER_ALIGNMENT);
+
         JButton leaderboardButton=new JButton("Toplista");
         leaderboardButton.addActionListener( e->actions.toLeaderBoard() );
         leaderboardButton.setAlignmentX(CENTER_ALIGNMENT);
@@ -38,6 +39,8 @@ public class MenuPanel extends JPanel {
         armyButton.addActionListener( e->actions.toArmy() );
         armyButton.setAlignmentX(CENTER_ALIGNMENT);
 
+        add(gameButton);
+        add(Box.createVerticalStrut(50));
         add(leaderboardButton);
         add(Box.createVerticalStrut(50));
         add(armyButton);

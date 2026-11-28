@@ -79,6 +79,11 @@ public class Controller implements Actions {
         }
     }
 
+    @Override
+    public void toGame(){
+        mf.showPanel("GAME");
+    }
+
     public static void main(){
         GameArchive archive=new GameArchive();
         try {

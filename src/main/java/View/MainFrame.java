@@ -17,6 +17,7 @@ public class MainFrame extends JFrame {
     private final Actions actions;
 
     private final MenuPanel menuPanel;
+    private final GamePanel gamePanel;
     private final LeaderboardPanel leaderboardPanel;
     private final ArmyPanel armyPanel;
 
@@ -30,11 +31,14 @@ public class MainFrame extends JFrame {
 
         menuPanel=new MenuPanel(actions);
 
+        gamePanel=new GamePanel(actions);
+
         leaderboardPanel=new LeaderboardPanel(actions);
 
         armyPanel=new ArmyPanel(actions);
 
         panelDeck.add(menuPanel, "MENU");
+        panelDeck.add(gamePanel, "GAME");
         panelDeck.add(leaderboardPanel, "LEADERBOARD");
         panelDeck.add(armyPanel, "ARMY");
 

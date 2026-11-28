@@ -9,6 +9,7 @@ public interface Actions {
     public void toMenu();
     public void toLeaderBoard();
     public void toArmy();
+    public void toGame();
     public Army getDefArmy();
     public List<LeaderboardRecord> getLeaderboard();
     public void saveDefArmy(Army newArmy);

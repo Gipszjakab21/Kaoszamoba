@@ -6,10 +6,8 @@ import static Model.PieceType.CHAMELEON;
 import static Model.PieceType.CONCRETE;
 
 import java.awt.Color;
-import java.awt.Component;
 import java.awt.FlowLayout;
 import java.util.Map;
-import java.util.concurrent.Flow;
 
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -18,7 +16,6 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JSpinner;
 import javax.swing.JTextField;
-import javax.swing.SpinnerModel;
 import javax.swing.SpinnerNumberModel;
 import javax.swing.border.EmptyBorder;
 
