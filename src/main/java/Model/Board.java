@@ -4,7 +4,7 @@ import java.util.Arrays;
 import java.util.List;
 
 public class Board {
-    public static int SIZE=15;  //Has to be at least five
+    private static int SIZE;  //Has to be at least five
     private Piece[][] board;
 
     public Board(){
@@ -352,6 +352,11 @@ public class Board {
                     board[row][column].changeOwner( board[row][column].getOwner()==player1 ? player2 : player1 );
             }
         }
+    }
+
+
+    public static int getSIZE(){
+        return SIZE;
     }
 
     //TODO

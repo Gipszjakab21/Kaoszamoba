@@ -1,7 +1,7 @@
 package Model;
 
 public class Simple extends Piece {
-    Simple(Player owner){
+    public Simple(Player owner){
         super(owner);
     }
 

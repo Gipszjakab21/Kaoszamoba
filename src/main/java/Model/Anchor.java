@@ -2,7 +2,7 @@ package Model;
 
 public class Anchor extends Piece {
 
-    Anchor(Player owner){
+    public Anchor(Player owner){
         super(owner);
     }
 

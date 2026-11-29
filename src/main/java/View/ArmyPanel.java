@@ -71,13 +71,13 @@ public class ArmyPanel extends JPanel {
             e->actions.saveConfig(outputFileName.getText(), new Army((int)anchorSpinner.getValue(), (int)concreteSpinner.getValue(), (int)chameleonSpinner.getValue(), (int)blindspotSpinner.getValue()))
         );
 
-        JPanel loadRow=new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 0));
+        JPanel loadRow=new JPanel(new FlowLayout(FlowLayout.CENTER, 2, 0));
         loadRow.setAlignmentX(CENTER_ALIGNMENT);
         loadRow.add(inputFileName);
         loadRow.add(txtLabel1);
         loadRow.add(loadButton);
 
-        JPanel saveRow=new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 0));
+        JPanel saveRow=new JPanel(new FlowLayout(FlowLayout.CENTER, 2, 0));
         saveRow.setAlignmentX(CENTER_ALIGNMENT);
         saveRow.add(outputFileName);
         saveRow.add(txtLabel2);
