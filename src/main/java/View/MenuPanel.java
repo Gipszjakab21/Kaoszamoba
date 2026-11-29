@@ -28,7 +28,7 @@ public class MenuPanel extends JPanel {
         }
 
         JButton gameButton=new JButton("Új játék");
-        gameButton.addActionListener( e->actions.toGame() );
+        gameButton.addActionListener( e->actions.toNameInput() );
         gameButton.setAlignmentX(CENTER_ALIGNMENT);
 
         JButton leaderboardButton=new JButton("Toplista");

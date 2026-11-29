@@ -5,10 +5,10 @@ import java.io.IOException;
 import java.util.List;
 
 import Model.Army;
-import Model.Board;
 import Model.GameArchive;
 import Model.Leaderboard;
 import Model.Leaderboard.LeaderboardRecord;
+import Model.Player;
 import View.MainFrame;
 
 public class Controller implements Actions {
@@ -16,6 +16,7 @@ public class Controller implements Actions {
     private final Leaderboard leaderboard;
     private Army defaultArmy;
     private MainFrame mf;
+    private Game currentGame;
 
     public Controller(GameArchive archive, Army defaultArmy){
         this.archive=archive;
@@ -24,7 +25,7 @@ public class Controller implements Actions {
     }
 
     public void start(){
-        mf=new MainFrame(archive, defaultArmy, this); //the third parameter is the interface side of Controller
+        mf=new MainFrame(this); //the third parameter is the interface side of Controller
         mf.setVisible(true);
     }
 
@@ -81,8 +82,20 @@ public class Controller implements Actions {
     }
 
     @Override
-    public void toGame(){
-        mf.showPanel("GAME");
+    public void toNameInput(){
+        mf.showPanel("NAMEINPUT");
+    }
+
+    @Override
+    public void namesGiven(String name1, String name2) {
+        if (name1.equals("") || name2.equals(""))
+            mf.nameInputPanelFeedback("A nevek nem lehetnek üresek.");
+        else if (name1.equals(name2))
+            mf.nameInputPanelFeedback("A két név nem egyezhet meg.");
+        else {
+            currentGame=new Game(new Player(name1, new Army(defaultArmy)), new Player(name2, new Army(defaultArmy)));
+            mf.showPanel("GAME");
+        }
     }
 
     public static void main(){

@@ -1,9 +1,7 @@
 package View;
 
 import java.awt.CardLayout;
-import java.awt.Image;
 
-import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
@@ -17,11 +15,12 @@ public class MainFrame extends JFrame {
     private final Actions actions;
 
     private final MenuPanel menuPanel;
+    private final NameInputPanel nameInputPanel;
     private final GamePanel gamePanel;
     private final LeaderboardPanel leaderboardPanel;
     private final ArmyPanel armyPanel;
 
-    public MainFrame(GameArchive archive, Army defArmy, Actions actions){
+    public MainFrame(Actions actions){
         super("Nemnewtoni Káoszamőba");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setSize(700, 700);
@@ -31,6 +30,8 @@ public class MainFrame extends JFrame {
 
         menuPanel=new MenuPanel(actions);
 
+        nameInputPanel=new NameInputPanel(actions);
+
         gamePanel=new GamePanel(actions);
 
         leaderboardPanel=new LeaderboardPanel(actions);
@@ -38,6 +39,7 @@ public class MainFrame extends JFrame {
         armyPanel=new ArmyPanel(actions);
 
         panelDeck.add(menuPanel, "MENU");
+        panelDeck.add(nameInputPanel, "NAMEINPUT");
         panelDeck.add(gamePanel, "GAME");
         panelDeck.add(leaderboardPanel, "LEADERBOARD");
         panelDeck.add(armyPanel, "ARMY");
@@ -51,11 +53,17 @@ public class MainFrame extends JFrame {
             leaderboardPanel.refresh(actions.getLeaderboard());
         else if (nameOfPanel.equals("ARMY"))
             armyPanel.refresh();
+        else if (nameOfPanel.equals("NAMEINPUT"))
+            nameInputPanel.refresh();
         
         cardLayout.show(panelDeck, nameOfPanel);
     }
 
     public void armyPanelIOFeedback(boolean success){
         armyPanel.showIOFeedback(success);
+    }
+
+    public void nameInputPanelFeedback(String message){
+        nameInputPanel.showFeedback(message);
     }
 }
