@@ -1,5 +1,6 @@
 package Model;
 
+//A class to efficiently store the positions of Blindspots
 public class Coordinate {
     private final int row;
     private final int column;

@@ -9,20 +9,17 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 
 import Controller.Actions;
 
+//The panel to enter the names of the players in the next game
 public class NameInputPanel extends JPanel {
-    private final Actions actions;
     private final JTextField name1;
     private final JTextField name2;
     private final JLabel feedbackMessage;
 
     public NameInputPanel(Actions actions){
-        this.actions=actions;
-
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         setBorder(new EmptyBorder(100, 20, 60, 20));
 
@@ -63,12 +60,19 @@ public class NameInputPanel extends JPanel {
         add(buttonRow);
     }
 
+    /**
+     * Sets the default appearenceof the panel
+     */
     public void refresh() {
         feedbackMessage.setVisible(false);
         name1.setText("");
         name2.setText("");
     }
 
+    /**
+     * Displays the feedback message from Controller
+     * @param message
+     */
     public void showFeedback(String message) {
         feedbackMessage.setText(message);
         feedbackMessage.setVisible(true);

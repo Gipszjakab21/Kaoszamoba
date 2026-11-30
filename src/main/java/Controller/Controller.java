@@ -1,16 +1,12 @@
 package Controller;
 
-import static Model.PieceType.ANCHOR;
 import static Model.PieceType.BLINDSPOT;
-import static Model.PieceType.CHAMELEON;
-import static Model.PieceType.CONCRETE;
 import static Model.PieceType.SIMPLE;
 
 import java.io.File;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
-import java.util.concurrent.BlockingDeque;
 
 import javax.swing.JOptionPane;
 
@@ -29,13 +25,13 @@ import Model.Player;
 import Model.Simple;
 import View.MainFrame;
 
+//The class connecting Model and View. It has the standard main function
 public class Controller implements Actions {
-    private final GameArchive archive;
-    private final Leaderboard leaderboard;
-    private Army defaultArmy;
-    private MainFrame mf;
-    private Game currentGame;
-    private Player winner=null;
+    private final GameArchive archive; //The Archive that stores game history
+    private final Leaderboard leaderboard; //The Leaderboard to handle records and calculate the top 10 players
+    private Army defaultArmy; //The army used in new games
+    private MainFrame mf; //The window
+    private Game currentGame; //The current game when in GamePanel
 
     public Controller(GameArchive archive, Army defaultArmy){
         this.archive=archive;
@@ -43,6 +39,9 @@ public class Controller implements Actions {
         this.defaultArmy=defaultArmy;
     }
 
+    /**
+     * Builds the window
+     */
     public void start(){
         mf=new MainFrame(this); //the third parameter is the interface side of Controller
         mf.setVisible(true);
@@ -75,7 +74,7 @@ public class Controller implements Actions {
     }
 
     @Override
-    public void saveDefArmy(Army newArmy){
+    public void setDefArmy(Army newArmy){
         defaultArmy=newArmy;
     }
 
@@ -116,6 +115,11 @@ public class Controller implements Actions {
         }
     }
 
+    /**
+     * Sets currentGame to a new game with given names
+     * @param name1 Name of player1
+     * @param name2 Name of player2
+     */
     public void startGame(String name1, String name2){
         currentGame=new Game(new Player(name1, new Army(defaultArmy)), new Player(name2, new Army(defaultArmy)));
         mf.showPanel("GAME");
@@ -133,7 +137,7 @@ public class Controller implements Actions {
     }
 
     @Override
-    public void placeOn(int row, int column, PieceType p1SelectedType, PieceType p2SelectedType){
+    public void placeOn(int row, int column, PieceType p1SelectedType, PieceType p2SelectedType) {
         if (currentGame.board.occupied(row, column) || !currentGame.running){
             return;
         }
@@ -164,7 +168,7 @@ public class Controller implements Actions {
 
         currentGame.switchCurrent();
         mf.refreshPanel("GAME");
-        winner=currentGame.board.checkWin(currentGame.player1, currentGame.player2);
+        Player winner=currentGame.board.checkWin(currentGame.player1, currentGame.player2);
 
         if (winner!=null)
             someoneWon(winner);
@@ -172,6 +176,12 @@ public class Controller implements Actions {
             mf.displayGravityInfo(currentGame.nextGravSteps, currentGame.nextGravDir);
     }
 
+    /**
+     * Instantiates a new piece
+     * @param player The owner of the new piece
+     * @param type The type of the new piece
+     * @return The new piece
+     */
     private Piece pieceMaker(Player player, PieceType type){
         Piece newPiece;
         switch (type){
@@ -184,6 +194,7 @@ public class Controller implements Actions {
         return newPiece;
     }
 
+    @Override
     public void revealBlindspots(int playerNum) {
         if (!currentGame.running)
             return;
@@ -205,12 +216,19 @@ public class Controller implements Actions {
         }
     }
 
+    /**
+     * Handles the end of a game
+     * @param winner The player who won
+     */
     public void someoneWon(Player winner) {
         currentGame.running=false;
         archive.addRecord(new GameRecord(currentGame.player1.getName(), currentGame.player2.getName(), LocalDate.now(), winner==currentGame.player2));
         mf.GamePanelFeedback(winner.getName()+" nyert!");
     }
 
+    /**
+     * Checks whether the Chameleons should switch owners, if they do, switches them
+     */
     public void handleChameleons(){
         currentGame.chameleonSwitchSteps--;
         if (currentGame.chameleonSwitchSteps==0){
@@ -219,6 +237,9 @@ public class Controller implements Actions {
         }
     }
 
+    /**
+     * Checks if gravity should act, if it does, starts gravity
+     */
     public void handleGravity() {
         currentGame.nextGravSteps--;
         if (currentGame.nextGravSteps==0){
@@ -227,22 +248,25 @@ public class Controller implements Actions {
         }
     }
 
+    @Override
     public void onExit() {
         try {
             archive.saveArchive();
         } catch (IOException _) {
-            
+            //
         }
         mf.dispose();
         System.exit(0);
     }
 
+    /**
+     * The standard main
+     */
     public static void main(){
         GameArchive archive=new GameArchive();
         try {
             archive.loadArchive(new File("archive.txt"));
         } catch (IOException _) {
-            System.out.println("s");
             JOptionPane.showMessageDialog(null, "Nem sikerült betölteni az archívumot. Kilépéskor új, alapértelmezett archívum készül!");
         }
 

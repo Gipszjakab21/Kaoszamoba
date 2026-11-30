@@ -7,21 +7,30 @@ import java.util.Map.Entry;
 
 import Model.GameArchive.GameRecord;
 
+//Provides the ranking of players from its Archive attribute
 public class Leaderboard {
-    private final List<LeaderboardRecord> leaderboard;
-    private final GameArchive archive;
+    private final List<LeaderboardRecord> leaderboard; //The list of top 10 (or less) players with their points
+    private final GameArchive archive; //The Archive the leaderboard is based on
 
+    /**
+     * 
+     * @param archive The Archive the leaderboard is based on
+     */
     public Leaderboard(GameArchive archive){
         leaderboard=new ArrayList<>();
         this.archive=archive;
     }
 
+    /**
+     * 
+     * @return The list of the top 10 (or less) players with their points
+     */
     public List<LeaderboardRecord> getLeaderboard(){
         return leaderboard;
     }
 
     /**
-     * Updates the leaderboard based on the archive given in the constructor.
+     * Updates the leaderboard based on the archive given in the constructor
      */
     public void build(){
         HashMap<String, Integer> pointMap=new HashMap<>();
@@ -56,15 +65,6 @@ public class Leaderboard {
         for (int i=0; i<10 && i<fullLeaderboard.size(); i++){
             leaderboard.add(fullLeaderboard.get(i));
         }
-    }
-
-    //TODO
-    public void print(){
-        System.out.print("\n\n\n");
-        for (LeaderboardRecord i : leaderboard){
-            System.out.printf("%d %s\n", i.score, i.name);
-        }
-        System.out.print("\n\n\n");
     }
 
     //Nested class, an entry of the leaderboard.

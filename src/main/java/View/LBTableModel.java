@@ -7,6 +7,7 @@ import java.util.ArrayList;
 
 import javax.swing.table.AbstractTableModel;
 
+//Serves as the information source of the leaderboard
 public class LBTableModel extends AbstractTableModel{
     private final String[] columns={"Helyezés", "Név", "Pontszám"};
     private List<LeaderboardRecord> records=new ArrayList<>();

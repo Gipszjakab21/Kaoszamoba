@@ -9,15 +9,15 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.SwingConstants;
-import javax.swing.border.Border;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableCellRenderer;
 
 import Controller.Actions;
 import Model.Leaderboard.LeaderboardRecord;
 
+//The panel for the leaderboard
 public class LeaderboardPanel extends JPanel {
-    private final LBTableModel model;
+    private final LBTableModel model; //The model that gives the content of the JTable leaderboard
 
     public LeaderboardPanel(Actions actions){
         setLayout(new BorderLayout(10, 60));
@@ -46,6 +46,10 @@ public class LeaderboardPanel extends JPanel {
         add(menuButton, BorderLayout.SOUTH);
     }
 
+    /**
+     * Refreshes the model
+     * @param newLeaderboard The new data from Controller
+     */
     public void refresh(List<LeaderboardRecord> newLeaderboard) {
         model.setRecords(newLeaderboard);
     }

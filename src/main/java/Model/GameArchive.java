@@ -11,15 +11,16 @@ import java.time.format.DateTimeFormatter;
 import java.util.LinkedList;
 import java.util.List;
 
+//Handles the previous history of games for statistics
 public class GameArchive {
-    private final List<GameRecord> gameList;
+    private final List<GameRecord> gameList; //The list of records
 
     public GameArchive() {
         gameList = new LinkedList<>();
     }
 
     /**
-     * Saves the records into archives.txt
+     * Saves the records into archive.txt
      * @throws IOException
      */
     public void saveArchive() throws IOException{
@@ -84,8 +85,7 @@ public class GameArchive {
         return gameList;
     }
 
-    // Nested class, contains the info of one game for statistical analysis (e.g.
-    // rankings)
+    // Nested class, contains the info of one game for statistical analysis (e.g.rankings)
     public static class GameRecord {
         private final String player1;
         private final String player2;

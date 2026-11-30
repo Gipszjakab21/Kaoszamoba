@@ -14,6 +14,7 @@ import javax.swing.border.EmptyBorder;
 
 import Controller.Actions;
 
+//The panel for the main menu
 public class MenuPanel extends JPanel {
     private Image backgroundImage;
 
@@ -52,6 +53,7 @@ public class MenuPanel extends JPanel {
         add(exitButton);
     }
 
+    //Sets the background image
     @Override
     protected void paintComponent(Graphics g) {
         if (backgroundImage != null) {

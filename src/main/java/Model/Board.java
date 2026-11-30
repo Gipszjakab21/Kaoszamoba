@@ -3,6 +3,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+//Manages a SIZExSIZE grid
 public class Board {
     private static int SIZE=15;  //Has to be at least five
     private Piece[][] board;
@@ -343,7 +344,9 @@ public class Board {
     }
 
     /**
-     * Sets new owner for all chameleons on the board.
+     * Sets new owner for all chameleons on the board
+     * @param player1 the first player of the game
+     * @param player2 the second player of the game
      */
     public void chameleonSwitch(Player player1, Player player2){
         for (int row=0; row<SIZE; row++){
@@ -355,53 +358,29 @@ public class Board {
     }
 
 
+    /**
+     * Returns the dimension of the grid
+     * @return the length of one row
+     */
     public static int getSIZE() {
         return SIZE;
     }
 
+    /**
+     * Returns the grid containing the pieces
+     * @return
+     */
     public Piece[][] getBoard() {
         return board;
     }
 
+    /**
+     * Determines whether the given field is occupied by another piece
+     * @param row
+     * @param column
+     * @return
+     */
     public boolean occupied(int row, int column){
         return board[row][column]!=null;
-    }
-
-    //TODO
-    public static final String RESET = "\u001B[0m";
-    public static final String RED = "\u001B[31m";
-    public static final String GREEN = "\u001B[32m";
-    public void print(Player player1){
-        System.out.println("---------------");
-        for (int i=0; i<SIZE; i++){
-            for (int j=0; j<SIZE; j++){
-                if (board[i][j]==null){
-                    System.out.print(" ");
-                    continue;
-                }
-                char letter;
-                switch (board[i][j].getType()){
-                    case SIMPLE:
-                        letter='s';
-                        break;
-                    case CONCRETE:
-                        letter='c';
-                        break;
-                    case CHAMELEON:
-                        letter='x';
-                        break;
-                    default:
-                        letter='a';
-                        break;
-                }
-                if(board[i][j].getOwner()==player1)
-                    System.out.print(RED+letter+RESET);
-                else
-                    System.out.print(GREEN+letter+RESET);
-
-            }
-            System.out.print('\n');
-        }
-        System.out.println("---------------");
     }
 }

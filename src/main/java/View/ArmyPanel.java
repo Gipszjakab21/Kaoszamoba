@@ -23,15 +23,16 @@ import Controller.Actions;
 import Model.Army;
 import Model.PieceType;
 
+//The panel for configuring the army
 public class ArmyPanel extends JPanel {
     private final Actions actions;
-    private final JSpinner anchorSpinner;
-    private final JSpinner concreteSpinner;
-    private final JSpinner chameleonSpinner;
-    private final JSpinner blindspotSpinner;
-    private final JTextField inputFileName;
-    private final JTextField outputFileName;
-    private final JLabel IOFeedback;
+    private final JSpinner anchorSpinner; //Used to set the amount of Anchors
+    private final JSpinner concreteSpinner; //Used to set the amount of Concretes
+    private final JSpinner chameleonSpinner; //Used to set the amount of Chameleons
+    private final JSpinner blindspotSpinner; //Used to set the amount of Blindspots
+    private final JTextField inputFileName; //Used to give the name of the config file to load
+    private final JTextField outputFileName; //Used to give the name of the config file to save
+    private final JLabel IOFeedback; //Displays whether the IO was successful or not
 
     public ArmyPanel(Actions actions){
         this.actions=actions;
@@ -52,7 +53,7 @@ public class ArmyPanel extends JPanel {
         JButton menuButton=new JButton("Vissza a menübe");
         menuButton.addActionListener(
             e->{
-                actions.saveDefArmy(new Army((int)anchorSpinner.getValue(), (int)concreteSpinner.getValue(), (int)chameleonSpinner.getValue(), (int)blindspotSpinner.getValue()));
+                actions.setDefArmy(new Army((int)anchorSpinner.getValue(), (int)concreteSpinner.getValue(), (int)chameleonSpinner.getValue(), (int)blindspotSpinner.getValue()));
                 actions.toMenu();
             }
         );
@@ -102,6 +103,7 @@ public class ArmyPanel extends JPanel {
         add(menuButton);
     }
 
+    //Refreshes the panel
     public void refresh(){
         IOFeedback.setVisible(false);
         Map<PieceType, Integer> pieces=actions.getDefArmy().getPieceMap();
@@ -114,6 +116,10 @@ public class ArmyPanel extends JPanel {
         outputFileName.setText("");
     }
 
+    /**
+     * Displays the IO feedback
+     * @param success Whether the IO was succesful or not
+     */
     public void showIOFeedback(boolean success){
         if (success){
             IOFeedback.setText("Sikeres művelet");

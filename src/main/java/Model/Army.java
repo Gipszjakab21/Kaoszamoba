@@ -11,6 +11,7 @@ import java.util.EnumMap;
 import java.util.Map;
 import static Model.PieceType.*;
 
+//Manages a player's pieces
 public class Army {
     private final Map<PieceType, Integer> pieces;
 
@@ -30,6 +31,11 @@ public class Army {
         pieces.put(BLINDSPOT, copied.pieces.get(BLINDSPOT));
     }
 
+    /**
+     * Uses up a piece from the army
+     * @param type the type of the piece
+     * @return true if the player had at least one piece, false if they are out
+     */
     public boolean usePiece(PieceType type){
         int count=pieces.get(type);
         if (count==0)
@@ -74,6 +80,10 @@ public class Army {
         bw.close();
     }
 
+    /**
+     * returns the collection of pieces
+     * @return
+     */
     public Map<PieceType, Integer> getPieceMap(){
         return pieces;
     }

@@ -18,14 +18,15 @@ import Model.Piece;
 import Model.PieceType;
 import Model.Player;
 
+//The panel for the amoeba game
 public class GamePanel extends JPanel {
     private final Actions actions;
-    private  final int SIZE;
-    private final JButton[][] buttonGrid;
-    private final JComboBox p1TypeSelector;
-    private final JComboBox p2TypeSelector;
-    private final JLabel feedback;
-    private final JLabel gravityInfo;
+    private  final int SIZE; //The length of a row in the grid
+    private final JButton[][] buttonGrid; //the grid of buttons acting as fields
+    private final JComboBox p1TypeSelector; //Used to set the type of piece player1 wants to place
+    private final JComboBox p2TypeSelector; //Used to set the type of piece player2 wants to place
+    private final JLabel feedback; //Displays the feedback from Controller (e.g. the winner)
+    private final JLabel gravityInfo; //Displays when and in which direction the gravity will act
 
     public GamePanel(Actions actions){
         this.actions=actions;
@@ -93,6 +94,9 @@ public class GamePanel extends JPanel {
         add(p2Panel, BorderLayout.EAST);
     }
 
+    /**
+     * Syncs the view to match the actual game state (e.g. board)
+     */
     public void refresh() {
         gravityInfo.setText("");
         feedback.setVisible(false);
@@ -125,11 +129,19 @@ public class GamePanel extends JPanel {
         }
     }
 
+    /**
+     * Displays the feedback from Controller (e.g. if someone won)
+     * @param message To be displayed
+     */
     public void feedback(String message) {
         feedback.setText(message);
         feedback.setVisible(true);
     }
 
+    /**
+     * Displays when and in which direction the gravity will act
+     * @param message A string containing this information
+     */
     public void displayGravityInfo(String message){
         gravityInfo.setText(message);
     }

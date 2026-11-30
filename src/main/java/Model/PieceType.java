@@ -1,5 +1,6 @@
 package Model;
 
+//An enum containing the types of pieces
 public enum PieceType {
     SIMPLE("EGYSZERŰ"),
     ANCHOR("VASMACSKA"),
@@ -7,7 +8,7 @@ public enum PieceType {
     CHAMELEON("KAMÉLEON"),
     BLINDSPOT("VAKFOLT");
 
-    private final String hungarianName;
+    private final String hungarianName; //The hungarian name of the enum to display
 
     private PieceType(String hName){
         this.hungarianName=hName;
