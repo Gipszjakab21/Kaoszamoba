@@ -110,14 +110,14 @@ public class Controller implements Actions {
         else if (name1.equals(name2))
             mf.nameInputPanelFeedback("A két név nem egyezhet meg.");
         else {
-            initGame(name1, name2);
-            mf.showPanel("GAME");
-            mf.displayGravityInfo(currentGame.nextGravSteps, currentGame.nextGravDir);
+            startGame(name1, name2);
         }
     }
 
-    public void initGame(String name1, String name2){
+    public void startGame(String name1, String name2){
         currentGame=new Game(new Player(name1, new Army(defaultArmy)), new Player(name2, new Army(defaultArmy)));
+        mf.showPanel("GAME");
+        mf.displayGravityInfo(currentGame.nextGravSteps, currentGame.nextGravDir);
     }
 
     @Override
@@ -183,6 +183,9 @@ public class Controller implements Actions {
     }
 
     public void revealBlindspots(int playerNum) {
+        if (!currentGame.running)
+            return;
+
         Player playerWhoClicked= (playerNum==1) ? currentGame.player1 : currentGame.player2;
         if (currentGame.current==playerWhoClicked){
             for (Coordinate bs : currentGame.current.emptyBlindspots()){

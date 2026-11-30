@@ -1,10 +1,15 @@
 package View;
 
 import java.awt.CardLayout;
+import java.awt.FlowLayout;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 
 import javax.swing.JFrame;
+import javax.swing.JMenu;
+import javax.swing.JMenuBar;
+import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 import Controller.Actions;
@@ -37,7 +42,29 @@ public class MainFrame extends JFrame {
         setSize(1000, 1000);
         setLocationRelativeTo(null);
 
-        this.actions=actions;        
+        this.actions=actions;
+        
+        JMenuBar menuBar=new JMenuBar();
+        menuBar.setLayout(new FlowLayout(FlowLayout.LEFT, -17, 0));
+        JMenuItem gameRules=new JMenuItem("Játékszabályok");
+        gameRules.addActionListener( e->JOptionPane.showMessageDialog(this,
+        "A részletes játékszabályzat elérhető a projekt Github repository-jában.\nLátogasson el a https://github.com/Gipszjakab21/Kaoszamoba linkre!"
+        ) );
+        JMenuItem projectInfo=new JMenuItem("A projektről");
+        projectInfo.addActionListener( e->JOptionPane.showMessageDialog(this, 
+        "Az alkalmazást 2026 őszén készítettem A programozás alapjai 3. tantárgy házi feladataként.\nNem minősül hivatalos licensznek, de szabadon felhasználható, módosítható, terjeszthető."
+        ) );
+        JMenuItem supportMe=new JMenuItem("Támogatás");
+        supportMe.addActionListener( e->JOptionPane.showMessageDialog(this, 
+        "Minden nekem szánt, önkéntesen felajánlott pénzbeli jutalmat fordítsanak jótékony célra!\nTegyük együtt jobb hellyé a világot!"
+        ) );
+        JMenuItem specialThanks=new JMenuItem("Köszönetnyilvánítás");
+        specialThanks.addActionListener( e->JOptionPane.showMessageDialog(this, "Ez a játék nem jöhetett volna létre, ha nincs az a rengeteg támogatás, amit a munka bő egy hónapjában kaptam.\nKöszönöm az inspirációt a Fixtelenség alkotójának, zseni a csávó!\nHálával tartozom Dr. Goldschmidt Balázsnak, aki bevezetett a Java programozás végtelenül izgalmas nyúlüregébe.\nAz internet népének a felhalmozott tudásért. Ó, csodálatos technológia!\nInnen is üdvözlöm szeretett laptopomat, a további közös kalandokra!\nDe a legnagyobb hálával Neked tartozom, kedves Játékos! Köszönöm, hogy játszottál a játékommal!") );
+        menuBar.add(gameRules);
+        menuBar.add(projectInfo);
+        menuBar.add(supportMe);
+        menuBar.add(specialThanks);
+        setJMenuBar(menuBar);
 
         menuPanel=new MenuPanel(actions);
 
