@@ -39,12 +39,17 @@ public class MenuPanel extends JPanel {
         armyButton.addActionListener( e->actions.toArmy() );
         armyButton.setAlignmentX(CENTER_ALIGNMENT);
 
+        JButton exitButton=new JButton("Mentés és kilépés");
+        exitButton.addActionListener( e->actions.onExit() );
+        exitButton.setAlignmentX(CENTER_ALIGNMENT);
+
         add(gameButton);
         add(Box.createVerticalStrut(50));
         add(leaderboardButton);
         add(Box.createVerticalStrut(50));
         add(armyButton);
         add(Box.createVerticalStrut(50));
+        add(exitButton);
     }
 
     @Override

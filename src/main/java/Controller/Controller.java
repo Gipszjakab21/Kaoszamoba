@@ -12,6 +12,8 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.concurrent.BlockingDeque;
 
+import javax.swing.JOptionPane;
+
 import Model.Anchor;
 import Model.Army;
 import Model.Chameleon;
@@ -228,10 +230,11 @@ public class Controller implements Actions {
     public void onExit() {
         try {
             archive.saveArchive();
-        } catch (IOException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
+        } catch (IOException _) {
+            
         }
+        mf.dispose();
+        System.exit(0);
     }
 
     public static void main(){
@@ -239,16 +242,16 @@ public class Controller implements Actions {
         try {
             archive.loadArchive(new File("archive.txt"));
         } catch (IOException _) {
-            //TODO
-            System.out.println("Error while loading in the game archive.");
+            System.out.println("s");
+            JOptionPane.showMessageDialog(null, "Nem sikerült betölteni az archívumot. Kilépéskor új, alapértelmezett archívum készül!");
         }
 
         Army defArmy=new Army(2,2,2,2);
         try {
             defArmy.load(new File("configs/defArmyConfig.txt"));
         } catch (IOException _) {
-            //TODO
-            System.out.println("Error while loading in the default army configuration.");
+            JOptionPane.showMessageDialog(null, "Nem sikerült betölteni az alapértelmezett seregkonfigurációt! Érdemes sajátot beállítani, és későbbi használatra elmenteni!");
+
         }
 
         Controller c=new Controller(archive, defArmy);

@@ -35,8 +35,6 @@ public class MainFrame extends JFrame {
             @Override
             public void windowClosing(WindowEvent e) {
                 actions.onExit();
-                dispose();
-                System.exit(0);
             }
         });
         setSize(1000, 1000);
