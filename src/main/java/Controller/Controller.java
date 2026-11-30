@@ -8,6 +8,7 @@ import static Model.PieceType.SIMPLE;
 
 import java.io.File;
 import java.io.IOException;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.concurrent.BlockingDeque;
 
@@ -15,7 +16,9 @@ import Model.Anchor;
 import Model.Army;
 import Model.Chameleon;
 import Model.Concrete;
+import Model.Coordinate;
 import Model.GameArchive;
+import Model.GameArchive.GameRecord;
 import Model.Leaderboard;
 import Model.Leaderboard.LeaderboardRecord;
 import Model.Piece;
@@ -30,6 +33,7 @@ public class Controller implements Actions {
     private Army defaultArmy;
     private MainFrame mf;
     private Game currentGame;
+    private Player winner=null;
 
     public Controller(GameArchive archive, Army defaultArmy){
         this.archive=archive;
@@ -108,6 +112,7 @@ public class Controller implements Actions {
         else {
             initGame(name1, name2);
             mf.showPanel("GAME");
+            mf.displayGravityInfo(currentGame.nextGravSteps, currentGame.nextGravDir);
         }
     }
 
@@ -127,7 +132,7 @@ public class Controller implements Actions {
 
     @Override
     public void placeOn(int row, int column, PieceType p1SelectedType, PieceType p2SelectedType){
-        if (currentGame.board.occupied(row, column)){
+        if (currentGame.board.occupied(row, column) || !currentGame.running){
             return;
         }
 
@@ -135,12 +140,12 @@ public class Controller implements Actions {
 
         if (type==SIMPLE){
             currentGame.board.place(row, column, pieceMaker(currentGame.current, type));
-            mf.refreshPanel("GAME");
-            currentGame.switchCurrent();
         }
+
         //If it is a special piece
         else if (!currentGame.current.usePiece(type)){ //If the player is out of this piece
             mf.GamePanelFeedback("Kifogytál ebből a bábuból!");
+            return;
         } else{ //If the player still has this piece
 
             if (type.equals(BLINDSPOT)){
@@ -148,10 +153,21 @@ public class Controller implements Actions {
             } else {
             currentGame.board.place(row, column, pieceMaker(currentGame.current, type));
             }
-
-            mf.refreshPanel("GAME");
-            currentGame.switchCurrent();
         }
+
+        //So there was a placement
+        handleChameleons();
+
+        handleGravity();
+
+        currentGame.switchCurrent();
+        mf.refreshPanel("GAME");
+        winner=currentGame.board.checkWin(currentGame.player1, currentGame.player2);
+
+        if (winner!=null)
+            someoneWon(winner);
+        else
+            mf.displayGravityInfo(currentGame.nextGravSteps, currentGame.nextGravDir);
     }
 
     private Piece pieceMaker(Player player, PieceType type){
@@ -166,11 +182,61 @@ public class Controller implements Actions {
         return newPiece;
     }
 
+    public void revealBlindspots(int playerNum) {
+        Player playerWhoClicked= (playerNum==1) ? currentGame.player1 : currentGame.player2;
+        if (currentGame.current==playerWhoClicked){
+            for (Coordinate bs : currentGame.current.emptyBlindspots()){
+                currentGame.board.place(bs.getRow(), bs.getColumn(), pieceMaker(currentGame.current, SIMPLE));
+            }
+
+            mf.refreshPanel("GAME");
+
+            Player winner=currentGame.board.checkWin(currentGame.player1, currentGame.player2);
+
+            if (winner!=null)
+                someoneWon(winner);
+            else
+                mf.displayGravityInfo(currentGame.nextGravSteps, currentGame.nextGravDir);
+        }
+    }
+
+    public void someoneWon(Player winner) {
+        currentGame.running=false;
+        archive.addRecord(new GameRecord(currentGame.player1.getName(), currentGame.player2.getName(), LocalDate.now(), winner==currentGame.player2));
+        mf.GamePanelFeedback(winner.getName()+" nyert!");
+    }
+
+    public void handleChameleons(){
+        currentGame.chameleonSwitchSteps--;
+        if (currentGame.chameleonSwitchSteps==0){
+            currentGame.board.chameleonSwitch(currentGame.player1, currentGame.player2);
+            currentGame.newChameleonSwitchSteps();
+        }
+    }
+
+    public void handleGravity() {
+        currentGame.nextGravSteps--;
+        if (currentGame.nextGravSteps==0){
+            currentGame.board.gravity(currentGame.nextGravDir);
+            currentGame.newGravityParameters();
+        }
+    }
+
+    public void onExit() {
+        try {
+            archive.saveArchive();
+        } catch (IOException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+    }
+
     public static void main(){
         GameArchive archive=new GameArchive();
         try {
             archive.loadArchive(new File("archive.txt"));
         } catch (IOException _) {
+            //TODO
             System.out.println("Error while loading in the game archive.");
         }
 
@@ -178,6 +244,7 @@ public class Controller implements Actions {
         try {
             defArmy.load(new File("configs/defArmyConfig.txt"));
         } catch (IOException _) {
+            //TODO
             System.out.println("Error while loading in the default army configuration.");
         }
 

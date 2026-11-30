@@ -31,4 +31,8 @@ public class Player {
         blindspots.clear();
         return copy;
     }
+
+    public String getName(){
+        return name;
+    }
 }

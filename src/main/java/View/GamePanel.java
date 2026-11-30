@@ -1,7 +1,5 @@
 package View;
 
-import static Model.PieceType.SIMPLE;
-
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -12,6 +10,7 @@ import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.SwingConstants;
 
 import Controller.Actions;
 import Model.Board;
@@ -26,6 +25,7 @@ public class GamePanel extends JPanel {
     private final JComboBox p1TypeSelector;
     private final JComboBox p2TypeSelector;
     private final JLabel feedback;
+    private final JLabel gravityInfo;
 
     public GamePanel(Actions actions){
         this.actions=actions;
@@ -36,11 +36,33 @@ public class GamePanel extends JPanel {
         buttonGrid=new JButton[SIZE][SIZE];
 
         feedback=new JLabel();
-        feedback.setForeground(Color.RED);
+        feedback.setHorizontalAlignment(SwingConstants.CENTER);
+        feedback.setFont(feedback.getFont().deriveFont(25f));
+        feedback.setForeground(new Color(0, 160, 0));
+
+        gravityInfo=new JLabel();
+        gravityInfo.setHorizontalAlignment(SwingConstants.CENTER);
+        gravityInfo.setFont(gravityInfo.getFont().deriveFont(40f));
+
+        JPanel infoPanel=new JPanel(new GridLayout(2, 1));
+        infoPanel.add(feedback);
+        infoPanel.add(gravityInfo);
 
         Object[] pieceTypes=PieceType.values();
         p1TypeSelector=new JComboBox<>(pieceTypes);
         p2TypeSelector=new JComboBox<>(pieceTypes);
+
+        JButton p1revealBlindspots=new JButton("Vakfoltok felfedése");
+        JButton p2revealBlindspots=new JButton("Vakfoltok felfedése");
+        p1revealBlindspots.addActionListener( e->actions.revealBlindspots(1) );
+        p2revealBlindspots.addActionListener( e->actions.revealBlindspots(2) );
+
+        JPanel p1Panel=new JPanel(new GridLayout(2,1));
+        JPanel p2Panel=new JPanel(new GridLayout(2,1));
+        p1Panel.add(p1TypeSelector);
+        p1Panel.add(p1revealBlindspots);
+        p2Panel.add(p2TypeSelector);
+        p2Panel.add(p2revealBlindspots);
 
         JPanel grid=new JPanel(new GridLayout(SIZE, SIZE));
         //initializing the grid's buttons, adding them to the panel and adding the ActionListeners
@@ -59,18 +81,20 @@ public class GamePanel extends JPanel {
         gridWrapper.add(grid);
 
         JButton menuButton=new JButton("Vissza a menübe");
+        menuButton.setPreferredSize(new Dimension(40, 20));
         menuButton.addActionListener(
             e->actions.toMenu()
         );
 
-        add(feedback, BorderLayout.NORTH);
+        add(infoPanel, BorderLayout.NORTH);
         add(gridWrapper, BorderLayout.CENTER);
         add(menuButton, BorderLayout.SOUTH);
-        add(p1TypeSelector, BorderLayout.WEST);
-        add(p2TypeSelector, BorderLayout.EAST);
+        add(p1Panel, BorderLayout.WEST);
+        add(p2Panel, BorderLayout.EAST);
     }
 
     public void refresh() {
+        gravityInfo.setText("");
         feedback.setVisible(false);
         p1TypeSelector.setSelectedIndex(0);
         p2TypeSelector.setSelectedIndex(0);
@@ -104,5 +128,9 @@ public class GamePanel extends JPanel {
     public void feedback(String message) {
         feedback.setText(message);
         feedback.setVisible(true);
+    }
+
+    public void displayGravityInfo(String message){
+        gravityInfo.setText(message);
     }
 }

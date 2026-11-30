@@ -22,4 +22,6 @@ public interface Actions {
     public Piece[][] getBoardState();
     public Player getPlayer1();
     public void placeOn(int row, int column, PieceType p1SelectedType, PieceType p2SelectedType);
+    public void revealBlindspots(int playerNum);
+    public void onExit();
 }

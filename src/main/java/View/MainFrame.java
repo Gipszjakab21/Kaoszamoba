@@ -1,12 +1,15 @@
 package View;
 
 import java.awt.CardLayout;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
 import Controller.Actions;
 import Model.Army;
+import Model.Direction;
 import Model.GameArchive;
 
 public class MainFrame extends JFrame {
@@ -22,7 +25,15 @@ public class MainFrame extends JFrame {
 
     public MainFrame(Actions actions){
         super("Nemnewtoni Káoszamőba");
-        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                actions.onExit();
+                dispose();
+                System.exit(0);
+            }
+        });
         setSize(1000, 1000);
         setLocationRelativeTo(null);
 
@@ -74,5 +85,17 @@ public class MainFrame extends JFrame {
 
     public void GamePanelFeedback(String message) {
         gamePanel.feedback(message);
+    }
+
+    public void displayGravityInfo(int nextGravSteps, Direction nextGravDir){
+        String dir;
+        switch (nextGravDir){
+            case UP -> dir="felfelé";
+            case DOWN -> dir="lefelé";
+            case RIGHT -> dir="jobbra";
+            case LEFT -> dir="balra";
+            default -> dir="";
+        }
+        gamePanel.displayGravityInfo(nextGravSteps+" múlva "+dir+" hat a gravitáció");
     }
 }
