@@ -26,6 +26,8 @@ public class Game {
     final Player player1;
     final Player player2;
     Player current;  //The player to make the next move
+    PieceType player1Type=null;
+    PieceType player2Type=null;
     private Direction nextGravDir;  //The direction of the next gravity wave
     private int nextGravSteps;  //The remaining steps until the next gravity wave
     private static final Random random;
@@ -112,5 +114,9 @@ public class Game {
     private void newGravityParameters(){
         nextGravDir=Direction.values()[random.nextInt(0, 4)];
         nextGravSteps=random.nextInt(10,20);
+    }
+
+    void switchCurrent(){
+        current= (current==player1) ? player2 : player1;
     }
 }

@@ -4,7 +4,7 @@ import java.util.Arrays;
 import java.util.List;
 
 public class Board {
-    private static int SIZE;  //Has to be at least five
+    private static int SIZE=15;  //Has to be at least five
     private Piece[][] board;
 
     public Board(){
@@ -355,8 +355,16 @@ public class Board {
     }
 
 
-    public static int getSIZE(){
+    public static int getSIZE() {
         return SIZE;
+    }
+
+    public Piece[][] getBoard() {
+        return board;
+    }
+
+    public boolean occupied(int row, int column){
+        return board[row][column]!=null;
     }
 
     //TODO

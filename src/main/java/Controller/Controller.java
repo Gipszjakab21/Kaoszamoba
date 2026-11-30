@@ -1,14 +1,27 @@
 package Controller;
 
+import static Model.PieceType.ANCHOR;
+import static Model.PieceType.BLINDSPOT;
+import static Model.PieceType.CHAMELEON;
+import static Model.PieceType.CONCRETE;
+import static Model.PieceType.SIMPLE;
+
 import java.io.File;
 import java.io.IOException;
 import java.util.List;
+import java.util.concurrent.BlockingDeque;
 
+import Model.Anchor;
 import Model.Army;
+import Model.Chameleon;
+import Model.Concrete;
 import Model.GameArchive;
 import Model.Leaderboard;
 import Model.Leaderboard.LeaderboardRecord;
+import Model.Piece;
+import Model.PieceType;
 import Model.Player;
+import Model.Simple;
 import View.MainFrame;
 
 public class Controller implements Actions {
@@ -64,7 +77,7 @@ public class Controller implements Actions {
     public void loadArmy(String fileName){
         try {
             defaultArmy.load(new File("configs/"+fileName+".txt"));
-            mf.showPanel("ARMY"); //The panel is already ARMY, but it needs to refresh
+            mf.refreshPanel("ARMY");
             mf.armyPanelIOFeedback(true);
         } catch (IOException _) {
             mf.armyPanelIOFeedback(false);
@@ -93,9 +106,64 @@ public class Controller implements Actions {
         else if (name1.equals(name2))
             mf.nameInputPanelFeedback("A két név nem egyezhet meg.");
         else {
-            currentGame=new Game(new Player(name1, new Army(defaultArmy)), new Player(name2, new Army(defaultArmy)));
+            initGame(name1, name2);
             mf.showPanel("GAME");
         }
+    }
+
+    public void initGame(String name1, String name2){
+        currentGame=new Game(new Player(name1, new Army(defaultArmy)), new Player(name2, new Army(defaultArmy)));
+    }
+
+    @Override
+    public Piece[][] getBoardState(){
+        return currentGame.board.getBoard();
+    }
+
+    @Override
+    public Player getPlayer1(){
+        return currentGame.player1;
+    }
+
+    @Override
+    public void placeOn(int row, int column, PieceType p1SelectedType, PieceType p2SelectedType){
+        if (currentGame.board.occupied(row, column)){
+            return;
+        }
+
+        PieceType type= currentGame.current==currentGame.player1 ? p1SelectedType : p2SelectedType;
+
+        if (type==SIMPLE){
+            currentGame.board.place(row, column, pieceMaker(currentGame.current, type));
+            mf.refreshPanel("GAME");
+            currentGame.switchCurrent();
+        }
+        //If it is a special piece
+        else if (!currentGame.current.usePiece(type)){ //If the player is out of this piece
+            mf.GamePanelFeedback("Kifogytál ebből a bábuból!");
+        } else{ //If the player still has this piece
+
+            if (type.equals(BLINDSPOT)){
+                currentGame.current.addBlindspot(row, column);
+            } else {
+            currentGame.board.place(row, column, pieceMaker(currentGame.current, type));
+            }
+
+            mf.refreshPanel("GAME");
+            currentGame.switchCurrent();
+        }
+    }
+
+    private Piece pieceMaker(Player player, PieceType type){
+        Piece newPiece;
+        switch (type){
+            case SIMPLE -> newPiece=new Simple(player);
+            case ANCHOR -> newPiece=new Anchor(player);
+            case CONCRETE -> newPiece=new Concrete(player);
+            case CHAMELEON -> newPiece=new Chameleon(player);
+            default -> newPiece=null; //This should never run
+        }
+        return newPiece;
     }
 
     public static void main(){

@@ -23,7 +23,7 @@ public class MainFrame extends JFrame {
     public MainFrame(Actions actions){
         super("Nemnewtoni Káoszamőba");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setSize(700, 700);
+        setSize(1000, 1000);
         setLocationRelativeTo(null);
 
         this.actions=actions;        
@@ -48,14 +48,19 @@ public class MainFrame extends JFrame {
         showPanel("MENU");
     }
 
-    public void showPanel(String nameOfPanel){
+    public void refreshPanel(String nameOfPanel){
         if (nameOfPanel.equals("LEADERBOARD"))
             leaderboardPanel.refresh(actions.getLeaderboard());
         else if (nameOfPanel.equals("ARMY"))
             armyPanel.refresh();
         else if (nameOfPanel.equals("NAMEINPUT"))
             nameInputPanel.refresh();
-        
+        else if (nameOfPanel.equals("GAME"))
+            gamePanel.refresh();
+    }
+
+    public void showPanel(String nameOfPanel){
+        refreshPanel(nameOfPanel);
         cardLayout.show(panelDeck, nameOfPanel);
     }
 
@@ -65,5 +70,9 @@ public class MainFrame extends JFrame {
 
     public void nameInputPanelFeedback(String message){
         nameInputPanel.showFeedback(message);
+    }
+
+    public void GamePanelFeedback(String message) {
+        gamePanel.feedback(message);
     }
 }

@@ -4,6 +4,9 @@ import java.util.List;
 
 import Model.Army;
 import Model.Leaderboard.LeaderboardRecord;
+import Model.Piece;
+import Model.PieceType;
+import Model.Player;
 
 public interface Actions {
     public void toMenu();
@@ -16,4 +19,7 @@ public interface Actions {
     public void loadArmy(String fileName);
     public void saveConfig(String fileName, Army armyToSave);
     public void namesGiven(String name1, String name2);
+    public Piece[][] getBoardState();
+    public Player getPlayer1();
+    public void placeOn(int row, int column, PieceType p1SelectedType, PieceType p2SelectedType);
 }
