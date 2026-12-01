@@ -42,4 +42,12 @@ public class Player {
     public String getName(){
         return name;
     }
+
+    /**
+     * For testing purposes
+     * @return A copy of the list of blindspots
+     */
+    public List<Coordinate> getBlindspotList(){
+        return new ArrayList<>(blindspots);
+    }
 }

@@ -1,6 +1,15 @@
 {
-    "java.project.sourcePaths": ["src/main/java"],
+    "java.project.sourcePaths": [
+        "src/main/java",
+        "src/test/java"
+    ],
+    "java.project.referencedLibraries": [
+        "lib/**/*.jar"
+    ],
     "java.test.defaultConfig": {
-        "sourcePaths": ["src/test/java"]
+        "sourcePaths": [
+            "src/test/java"
+        ],
+        "testFramework": "junit"
     }
 }

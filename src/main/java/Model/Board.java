@@ -67,7 +67,7 @@ public class Board {
     }
 
     /**
-     * Returns a copy of the board's column.
+     * Returns a copy of the board's row.
      * @param rowNum index of the row
      * @return A COPY
      */
@@ -81,7 +81,7 @@ public class Board {
      * @param newColumn the values to be copied
      * @param colNum the index of the altered column
      */
-    private static void setColumn(Piece[][] grid, Piece[] newColumn, int colNum){
+    public static void setColumn(Piece[][] grid, Piece[] newColumn, int colNum){
         for (int i=0; i<SIZE; i++)
             grid[i][colNum]=newColumn[i];
     }
@@ -92,7 +92,7 @@ public class Board {
      * @param newRow new row array
      * @param rowNum the index of the altered row
      */
-    private static void setRow(Piece[][] grid, Piece[] newRow, int rowNum){
+    public static void setRow(Piece[][] grid, Piece[] newRow, int rowNum){
         grid[rowNum]=newRow;
     }
 
@@ -101,7 +101,7 @@ public class Board {
      * @param array
      * @return A list of arrays. A segment is an interval between one concrete and another. Each concrete gets their own segment.
      */
-    private static List<Piece[]> segment(Piece[] array){
+    public static List<Piece[]> segment(Piece[] array){
         List<Piece[]> segmented=new ArrayList<>();
         int segmentStart=0;  //
         int segmentEnd=0;    //These are inclusive    [end,start] is a segment
