@@ -30,7 +30,7 @@ public class GameArchive {
             bw.newLine();
             bw.write(i.player2);
             bw.newLine();
-            bw.write(i.date.getYear() + "-" + i.date.getMonthValue() + "-" + i.date.getDayOfMonth());
+            bw.write(i.date.getYear() + "-" + String.format("%02d", i.date.getMonthValue()) + "-" + String.format("%02d", i.date.getDayOfMonth()));
             bw.newLine();
             bw.write(i.winner ? "1" : "0");
             bw.newLine();
